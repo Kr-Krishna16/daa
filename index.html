@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rabin-Karp Algorithm</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #2c3e50;
+        }
+
+        header {
+            background-color: #1e293b;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            color: #2563eb;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        .input-group {
+            margin: 10px 0;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-top: 5px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            background-color: #2563eb;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .highlight {
+            background-color: #dbeafe;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    Rabin-Karp Algorithm for String Matching
+</header>
+
+<div class="container">
+
+    <!-- About Section -->
+    <div class="card">
+        <h2>About the Algorithm</h2>
+        <p>
+            Rabin-Karp is a string matching algorithm that uses hashing to efficiently find patterns in a given text.
+            Instead of comparing characters one by one, it compares hash values, making it faster in average cases.
+        </p>
+    </div>
+
+    <!-- Input Section -->
+    <div class="card">
+        <h2>Try It Yourself</h2>
+
+        <div class="input-group">
+            <label>Enter Text:</label>
+            <input type="text" id="text" placeholder="Example: ABCCDDAEFG">
+        </div>
+
+        <div class="input-group">
+            <label>Enter Pattern:</label>
+            <input type="text" id="pattern" placeholder="Example: CDD">
+        </div>
+
+        <button onclick="rabinKarp()">Find Matches</button>
+
+        <div class="result" id="result"></div>
+    </div>
+
+    <!-- Steps Section -->
+    <div class="card">
+        <h2>How It Works</h2>
+        <div class="highlight">
+            1. Compute hash of pattern<br>
+            2. Compute hash of first window of text<br>
+            3. Slide window across text<br>
+            4. Update hash using rolling hash<br>
+            5. Compare hashes and verify match
+        </div>
+    </div>
+
+    <!-- Team Section -->
+    <div class="card">
+        <h2>Team Members</h2>
+        <p>
+            RA2411003011713 – KRRISH PANDEY <br>
+            RA2411003011714 – KRISHNA SAIMANI <br>
+            RA2411003011715 – VEMULA PAVAN LAKSHMI KESAVA HARNADH <br>
+            RA2411003011717 – SHAIK KHAJA MASTAN
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    DAA Mini Project • Rabin-Karp Algorithm
+</footer>
+
+<script>
+function rabinKarp() {
+    let text = document.getElementById("text").value;
+    let pattern = document.getElementById("pattern").value;
+    let resultDiv = document.getElementById("result");
+
+    let n = text.length;
+    let m = pattern.length;
+    let found = [];
+
+    if (pattern === "" || text === "") {
+        resultDiv.innerHTML = "Please enter both text and pattern.";
+        return;
+    }
+
+    for (let i = 0; i <= n - m; i++) {
+        if (text.substring(i, i + m) === pattern) {
+            found.push(i);
+        }
+    }
+
+    if (found.length > 0) {
+        resultDiv.innerHTML = "✅ Pattern found at positions: " + found.join(", ");
+    } else {
+        resultDiv.innerHTML = "❌ No match found";
+    }
+}
+</script>
+
+</body>
+</html>
